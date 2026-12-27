@@ -8,6 +8,7 @@ import { Toaster } from 'sonner';
 import '../styles/globals.css';
 import opengraphImg from '@/assets/opengraph-image.png';
 import Footer from '@/components/layout/footer';
+import HistoryTransition from '@/components/layout/history-transition';
 import NavBar from '@/components/layout/nav-bar';
 import { BLOG_URL } from '@/constants/path';
 import GoogleAnalytics from '@/lib/google-analytics';
@@ -65,6 +66,7 @@ export default function RootLayout({
               },
             }}
           />
+          <HistoryTransition />
           <NavBar />
           <main className="container flex-1 pt-24 leading-relaxed break-keep">
             <article className="py-7">{children}</article>

@@ -107,6 +107,108 @@
   }
 }
 
+/*
+ * 페이지 전환
+ * 화면(viewport) 전체를 한 장으로 캡처해 가운데를 기준으로 움직인다.
+ * nav-forward: 글로 들어감 / nav-back: 목록으로 나옴 / nav-tab: 같은 층위 이동
+ * 타입은 TransitionLink(링크 이동)와 HistoryTransition(뒤로/앞으로 가기)에서 붙는다.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+:root:active-view-transition-type(nav-forward)::view-transition-old(root) {
+  animation:
+    120ms ease-in both vt-fade-out,
+    280ms var(--ease-soft) both vt-forward-out;
+}
+:root:active-view-transition-type(nav-forward)::view-transition-new(root) {
+  animation:
+    220ms ease-out 60ms both vt-fade-in,
+    340ms var(--ease-soft) both vt-forward-in;
+}
+
+:root:active-view-transition-type(nav-back)::view-transition-old(root) {
+  animation:
+    120ms ease-in both vt-fade-out,
+    280ms var(--ease-soft) both vt-back-out;
+}
+:root:active-view-transition-type(nav-back)::view-transition-new(root) {
+  animation:
+    220ms ease-out 60ms both vt-fade-in,
+    340ms var(--ease-soft) both vt-back-in;
+}
+
+:root:active-view-transition-type(nav-tab)::view-transition-old(root) {
+  animation: 100ms ease-in both vt-fade-out;
+}
+:root:active-view-transition-type(nav-tab)::view-transition-new(root) {
+  animation:
+    200ms ease-out 50ms both vt-fade-in,
+    300ms var(--ease-soft) both vt-rise;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+/*
+ * 들어갈 때: 지금 화면이 살짝 다가오며 사라지고, 글이 안쪽에서 나타난다.
+ * 화면 전체에 filter: blur()를 걸면 매 프레임 다시 그려야 하므로 transform과 opacity만 쓴다.
+ */
+@keyframes vt-forward-out {
+  to {
+    transform: scale(1.025);
+  }
+}
+@keyframes vt-forward-in {
+  from {
+    transform: scale(0.975);
+  }
+}
+/* 나올 때: 정확히 반대 방향 */
+@keyframes vt-back-out {
+  to {
+    transform: scale(0.975);
+  }
+}
+@keyframes vt-back-in {
+  from {
+    transform: scale(1.025);
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 999 !important;
