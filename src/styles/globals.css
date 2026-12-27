@@ -108,6 +108,30 @@
 }
 
 /*
+ * 테마 전환
+ * 요소마다 색을 transition 하면 코드 블록이 많은 글에서 매 프레임 스타일을 다시 계산한다.
+ * 색은 한 번에 바꾸고, 바뀐 화면 한 장을 이전 화면 위로 서서히 띄운다.
+ */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/* nav는 반투명이라 따로 캡처하면 이전 색이 비쳐 보인다. 화면과 한 장으로 캡처한다 */
+.theme-switching nav {
+  view-transition-name: none !important;
+}
+
+:root:active-view-transition-type(theme)::view-transition-old(root) {
+  animation: none;
+}
+:root:active-view-transition-type(theme)::view-transition-new(root) {
+  animation: 250ms ease-out both vt-fade-in;
+}
+
+/*
  * 페이지 전환
  * 화면(viewport) 전체를 한 장으로 캡처해 가운데를 기준으로 움직인다.
  * nav-forward: 글로 들어감 / nav-back: 목록으로 나옴 / nav-tab: 같은 층위 이동
