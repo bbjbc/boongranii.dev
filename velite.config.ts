@@ -11,7 +11,16 @@ const getReadingTime = (content: string): number => {
 export default defineConfig({
   mdx: {
     rehypePlugins: [
-      [rehypeShiki, { themes: { light: 'github-light', dark: 'github-dark' } }],
+      [
+        rehypeShiki,
+        {
+          themes: {
+            light: 'github-light-default',
+            dark: 'github-dark-default',
+          },
+          defaultColor: false,
+        },
+      ],
     ],
     remarkPlugins: [remarkDirective, remarkCallout],
   },

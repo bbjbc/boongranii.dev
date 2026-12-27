@@ -11,8 +11,8 @@ interface ProfileHeaderProps {
 
 const ProfileHeader = ({ name, jobTitle, description }: ProfileHeaderProps) => {
   return (
-    <header className="mb-8 flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:justify-between">
-      <figure className="aspect-square h-32 w-32 overflow-hidden rounded-2xl sm:order-last">
+    <header className="mb-12 flex flex-col items-center gap-8 sm:flex-row sm:items-center sm:justify-between">
+      <figure className="aspect-square size-32 shrink-0 overflow-hidden rounded-card bg-surface shadow-soft sm:order-last">
         <Image
           src={aboutImg}
           alt={name}
@@ -25,10 +25,10 @@ const ProfileHeader = ({ name, jobTitle, description }: ProfileHeaderProps) => {
 
       <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
         <Title>{name}</Title>
-        <p className="mb-1 text-sm font-medium tracking-wide text-gray-500 dark:text-gray-400">
+        <p className="mb-3 text-sm font-medium text-accent-strong">
           {jobTitle}
         </p>
-        <p className="text-gray-600 dark:text-gray-300">{description}</p>
+        <p className="leading-relaxed text-muted">{description}</p>
         <SocialLinks />
       </div>
     </header>

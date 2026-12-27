@@ -4,9 +4,9 @@ interface AboutContentProps {
 
 const AboutContent = ({ paragraphs }: AboutContentProps) => {
   return (
-    <div className="space-y-2">
+    <div className="space-y-4">
       {paragraphs.map(paragraph => (
-        <p key={paragraph} className="text-gray-600 dark:text-gray-300">
+        <p key={paragraph} className="leading-[1.8]">
           {paragraph}
         </p>
       ))}

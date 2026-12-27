@@ -6,17 +6,13 @@ interface QuoteProps {
 
 const Quote = ({ text, translation, author }: QuoteProps) => {
   return (
-    <div className="rounded-xl bg-gray-50 p-6 dark:bg-gray-800/50">
-      <strong className="font-serif text-lg font-semibold tracking-tight italic">
+    <div className="rounded-card bg-surface p-6">
+      <strong className="font-serif text-lg font-semibold tracking-tight text-strong italic">
         &quot;{text}&quot;
       </strong>
-      <p className="mt-3 whitespace-pre-line text-gray-600 dark:text-gray-300">
-        {translation}
-      </p>
+      <p className="mt-3 whitespace-pre-line text-muted">{translation}</p>
       <div className="text-right">
-        <span className="text-sm text-gray-500 dark:text-gray-400">
-          - by {author}
-        </span>
+        <span className="text-sm text-subtle">- by {author}</span>
       </div>
     </div>
   );

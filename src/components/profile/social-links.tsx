@@ -6,7 +6,7 @@ import Button from '../ui/button';
 
 const SocialLinks = () => {
   return (
-    <div className="mt-2 flex gap-2">
+    <div className="mt-5 flex gap-2">
       <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
         <Button variant="outline">
           <VscGithubAlt size={16} />

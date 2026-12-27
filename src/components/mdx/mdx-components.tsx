@@ -8,7 +8,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h1: ({ children }) => (
       <Heading
         as="h1"
-        className="mb-4 pt-10 text-2xl font-semibold text-black sm:text-3xl dark:text-white"
+        className="mb-4 scroll-mt-24 pt-12 text-2xl leading-snug font-bold tracking-[-0.02em] text-strong sm:text-[1.75rem]"
       >
         {children}
       </Heading>
@@ -16,7 +16,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h2: ({ children }) => (
       <Heading
         as="h2"
-        className="mb-4 pt-10 text-xl font-semibold text-black sm:text-2xl dark:text-white"
+        className="mb-3 scroll-mt-24 pt-10 text-xl leading-snug font-bold tracking-[-0.02em] text-strong sm:text-[1.375rem]"
       >
         {children}
       </Heading>
@@ -24,19 +24,24 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     h3: ({ children }) => (
       <Heading
         as="h3"
-        className="mb-4 pt-10 text-lg font-semibold text-black sm:text-xl dark:text-white"
+        className="mb-3 scroll-mt-24 pt-8 text-lg leading-snug font-semibold tracking-[-0.01em] text-strong"
       >
         {children}
       </Heading>
     ),
     p: ({ children, ...props }) => (
-      <p className="mb-4" {...props}>
+      <p className="mb-5 leading-[1.8] sm:text-[1.0625rem]" {...props}>
         {children}
       </p>
     ),
+    strong: ({ children, ...props }) => (
+      <strong className="font-semibold text-strong" {...props}>
+        {children}
+      </strong>
+    ),
     a: ({ children, ...props }) => (
       <a
-        className="cursor-pointer font-semibold text-blue-500 decoration-2 underline-offset-2 transition-colors hover:text-blue-600 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+        className="font-medium text-link underline decoration-link/35 decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-link"
         {...props}
         target="_blank"
       >
@@ -44,25 +49,31 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       </a>
     ),
     ul: ({ children, ...props }) => (
-      <ul className="mb-2 list-inside list-disc leading-loose" {...props}>
+      <ul
+        className="mb-5 list-outside list-disc space-y-1.5 pl-5 leading-[1.8] marker:text-subtle sm:text-[1.0625rem]"
+        {...props}
+      >
         {children}
       </ul>
     ),
     ol: ({ children, ...props }) => (
-      <ol className="mb-2 list-inside list-decimal leading-loose" {...props}>
+      <ol
+        className="mb-5 list-outside list-decimal space-y-1.5 pl-5 leading-[1.8] marker:text-subtle sm:text-[1.0625rem]"
+        {...props}
+      >
         {children}
       </ol>
     ),
     code: props => (
       <code
-        className="rounded-md bg-gray-200 px-1 py-0.5 dark:bg-gray-700"
+        className="rounded-sm bg-surface-strong px-1.5 py-0.5 text-[0.875em] text-strong"
         {...props}
       />
     ),
     pre: props => <Pre {...props} />,
     blockquote: ({ children, ...props }) => (
       <blockquote
-        className="mb-4 border-l-4 border-gray-600 py-2 pl-4 text-black italic dark:border-gray-300 dark:text-white [&>p]:mb-0"
+        className="mb-5 border-l-2 border-accent py-1 pl-4 text-muted [&>p]:mb-0"
         {...props}
       >
         {children}
@@ -71,9 +82,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     img: async ({ src, alt, ...props }) => {
       return <Figure src={src} alt={alt} {...props} />;
     },
-    hr: props => (
-      <hr className="my-6 border-gray-300 dark:border-gray-600" {...props} />
-    ),
+    hr: props => <hr className="my-10 border-line" {...props} />,
     Callout,
   };
 }

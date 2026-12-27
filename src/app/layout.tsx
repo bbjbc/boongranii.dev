@@ -46,9 +46,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body
-        className={`${pretendard.variable} flex min-h-screen flex-col px-4 font-pretendard antialiased`}
+        className={`${pretendard.variable} flex min-h-screen flex-col px-4 font-pretendard text-body antialiased`}
       >
         <Analytics />
         <SpeedInsights />
@@ -61,12 +61,12 @@ export default function RootLayout({
             toastOptions={{
               classNames: {
                 toast:
-                  'font-pretendard dark:text-gray-300 dark:bg-gray-800 dark:border-gray-300',
+                  'font-pretendard rounded-card! border-line! bg-canvas! text-strong! shadow-soft!',
               },
             }}
           />
           <NavBar />
-          <main className="container flex-1 pt-20 leading-relaxed break-keep text-gray-600 dark:text-gray-300">
+          <main className="container flex-1 pt-24 leading-relaxed break-keep">
             <article className="py-7">{children}</article>
           </main>
           <Footer />

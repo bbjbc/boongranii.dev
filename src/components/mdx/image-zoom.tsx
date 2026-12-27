@@ -12,7 +12,7 @@ interface ImageZoomProps extends ImageProps {
 }
 
 const options: ZoomOptions = {
-  background: 'rgba(0, 0, 0, 0.8)',
+  background: 'color-mix(in oklch, var(--canvas) 92%, transparent)',
 };
 
 const ImageZoom = ({
@@ -46,7 +46,7 @@ const ImageZoom = ({
         ref={attachZoom}
         {...imageProps}
         className={cn(
-          'w-full cursor-zoom-in rounded-md shadow-lg dark:shadow-gray-800',
+          'w-full cursor-zoom-in rounded-card bg-surface',
           imageProps.className || '',
         )}
       />

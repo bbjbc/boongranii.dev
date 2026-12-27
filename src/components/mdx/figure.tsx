@@ -29,7 +29,7 @@ const Figure = async ({
         {...props}
       />
       {alt && showCaption && (
-        <span className="mt-2 mb-6 block text-center text-sm text-gray-400">
+        <span className="mt-3 mb-8 block text-center text-sm text-subtle">
           {alt}
         </span>
       )}

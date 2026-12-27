@@ -2,11 +2,11 @@
 
 import { useRef, useState } from 'react';
 import { IoCheckmarkDoneOutline, IoClipboardOutline } from 'react-icons/io5';
+import { cn } from '@/utils/cn';
 import Button from '../ui/button';
 
-interface PreProps {
+interface PreProps extends React.HTMLAttributes<HTMLPreElement> {
   children?: React.ReactNode;
-  props?: React.HTMLAttributes<HTMLPreElement>;
 }
 
 const Pre = ({ children, ...props }: PreProps) => {
@@ -26,17 +26,21 @@ const Pre = ({ children, ...props }: PreProps) => {
       <Button
         onClick={handleCopy}
         variant="outline"
+        aria-label="코드 복사"
         icon={
           isCopied ? (
-            <div className="flex items-center gap-1">
-              <span className="text-xs">Copied!</span>
+            <span className="flex items-center gap-1 text-accent-strong">
+              <span className="text-xs">Copied</span>
               <IoCheckmarkDoneOutline />
-            </div>
+            </span>
           ) : (
             <IoClipboardOutline />
           )
         }
-        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100"
+        className={cn(
+          'absolute top-3 right-3 bg-canvas/80 opacity-0 backdrop-blur group-hover:opacity-100 focus-visible:opacity-100',
+          isCopied && 'opacity-100',
+        )}
       />
       <pre ref={preRef} {...props}>
         {children}

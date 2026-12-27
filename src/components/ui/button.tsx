@@ -1,30 +1,36 @@
 import { cn } from '@/utils/cn';
 
-interface ButtonProps extends React.HTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: React.ReactNode;
   className?: string;
   variant?: 'default' | 'ghost' | 'outline';
 }
+
+const variantStyles = {
+  default: 'text-muted hover:bg-surface-strong hover:text-strong',
+  ghost: 'p-0 text-muted hover:text-strong',
+  outline:
+    'bg-surface text-muted shadow-[inset_0_0_0_1px_var(--line)] hover:bg-surface-strong hover:text-strong',
+};
 
 const Button = ({
   children,
   icon,
   className = '',
   variant = 'default',
+  type = 'button',
   ...props
 }: ButtonProps) => {
-  const baseStyles =
-    'rounded-md p-2 text-gray-600 transition-all duration-300 dark:text-gray-300';
-  const variantStyles = {
-    default: 'hover:bg-gray-100 dark:hover:bg-gray-800',
-    ghost: 'hover:text-black dark:hover:text-gray-100',
-    outline:
-      'border border-gray-300 dark:border-gray-600 bg-white dark:bg-black hover:bg-gray-100 dark:hover:bg-gray-800',
-  };
-  const combinedStyles = cn(baseStyles, variantStyles[variant], className);
-
   return (
-    <button className={combinedStyles} {...props}>
+    <button
+      type={type}
+      className={cn(
+        'inline-flex items-center justify-center rounded-lg p-2 transition-[color,background-color,transform] duration-200 ease-soft active:scale-95',
+        variantStyles[variant],
+        className,
+      )}
+      {...props}
+    >
       {icon}
       {children}
     </button>

@@ -16,7 +16,7 @@ const Heading = ({ as: Component, children, className }: HeadingProps) => {
       <a href={`#${id}`} className="group inline-flex items-center gap-2">
         {children}
         <FiLink
-          className="text-gray-600 opacity-0 transition-opacity duration-300 group-hover:opacity-100 dark:text-gray-300"
+          className="text-subtle opacity-0 transition-opacity duration-200 group-hover:opacity-100"
           size={16}
         />
       </a>

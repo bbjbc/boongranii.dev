@@ -46,9 +46,9 @@ const FloatingButton = () => {
         onClick={handleClick}
         variant="outline"
         className={cn(
-          'transition-transform duration-200',
+          'shadow-soft transition-transform duration-200',
           isVisible &&
-            'rotate-90 bg-black text-gray-300 dark:bg-white dark:text-gray-600',
+            'rotate-90 bg-strong text-canvas hover:bg-strong hover:text-canvas',
         )}
         aria-label={isVisible ? 'Close menu' : 'Open menu'}
       >

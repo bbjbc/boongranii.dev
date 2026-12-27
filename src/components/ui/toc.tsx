@@ -24,10 +24,8 @@ const TableOfContents = ({ headings }: TOCProps) => {
   return (
     <div className="w-full space-y-2">
       {hasTOC && (
-        <nav className="xl:border-l xl:border-gray-200 xl:px-3 xl:py-2 xl:dark:border-gray-700">
-          <p className="mb-2 text-lg font-semibold text-gray-900 xl:text-sm dark:text-gray-100">
-            On This Page
-          </p>
+        <nav className="rounded-card bg-surface p-4 xl:rounded-none xl:bg-transparent xl:p-0 xl:pl-4 xl:shadow-[inset_1px_0_0_var(--line)]">
+          <p className="mb-3 text-xs font-semibold text-subtle">On this page</p>
           <ul className="space-y-2 text-sm">
             {headings.map(heading => (
               <li
@@ -45,10 +43,10 @@ const TableOfContents = ({ headings }: TOCProps) => {
                     handleClick(heading.id);
                   }}
                   className={cn(
-                    'group relative flex w-full items-center text-left before:absolute before:-left-2 before:h-full before:w-0.5 before:bg-blue-500 before:opacity-0 before:transition-all hover:text-blue-500',
+                    'relative flex w-full items-center text-left leading-snug transition-colors duration-200 hover:text-strong xl:before:absolute xl:before:-left-4 xl:before:h-full xl:before:w-0.5 xl:before:rounded-full xl:before:bg-accent xl:before:opacity-0 xl:before:transition-opacity',
                     activeId === heading.id
-                      ? 'font-medium text-blue-500 before:opacity-100'
-                      : 'text-gray-600 dark:text-gray-300',
+                      ? 'font-semibold text-accent-strong xl:before:opacity-100'
+                      : 'text-muted',
                   )}
                 >
                   {heading.text}
@@ -59,7 +57,7 @@ const TableOfContents = ({ headings }: TOCProps) => {
         </nav>
       )}
 
-      <div className="hidden xl:flex xl:gap-2">
+      <div className="hidden xl:flex xl:gap-2 xl:pt-4">
         <BackButton />
         <ScrollToTopButton />
         <ScrollToCommentButton />
