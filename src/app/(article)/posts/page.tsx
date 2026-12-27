@@ -14,10 +14,13 @@ export default function Posts() {
 
   return (
     <>
-      <header>
+      <header className="mb-10">
         <Title>느린 생각, 긴 기록</Title>
+        <p className="text-[0.9375rem] text-muted">
+          일상에서 마주치는 순간들과 개발하며 깨달은 것들을 천천히 기록합니다.
+        </p>
       </header>
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <ul className="flex flex-col gap-4 sm:gap-1">
         {posts.map(post => (
           <PostItem key={post.slug} post={post} />
         ))}

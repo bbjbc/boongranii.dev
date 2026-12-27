@@ -1,32 +1,36 @@
-import Link from 'next/link';
-
 import type { Post as TPost } from '~content';
+import TransitionLink from '../layout/transition-link';
 import ArticleMetadata from './article-metadata';
 import ArticleThumbnail from './article-thumbnail';
 
 const PostItem = ({ post }: { post: TPost }) => {
   return (
-    <li className="group">
-      <Link
+    <li>
+      <TransitionLink
         href={`/posts/${post.slug}`}
-        className="block overflow-hidden rounded-lg border border-gray-300 shadow-xs transition-all duration-300 hover:border-gray-800 hover:bg-gray-100/60 hover:shadow-md dark:border-gray-700 dark:hover:border-gray-200 dark:hover:bg-gray-600/30"
+        transitionType="nav-forward"
+        className="group flex flex-col gap-4 rounded-card border border-line p-4 transition-colors duration-300 ease-soft hover:bg-surface active:bg-surface sm:-mx-4 sm:flex-row sm:items-center sm:gap-8 sm:border-transparent sm:py-5"
       >
-        {post.image && (
-          <ArticleThumbnail image={post.image.src} title={post.title} />
-        )}
-        <article className="space-y-3 p-4">
-          <div className="flex flex-col gap-0.5">
-            <h2 className="line-clamp-2 font-bold tracking-tight text-gray-600 dark:text-gray-200">
-              {post.title}
-            </h2>
-            <p className="line-clamp-2 text-xs font-medium text-gray-600 dark:text-gray-300">
-              {post.subTitle}
-            </p>
+        <article className="flex min-w-0 flex-1 flex-col">
+          <h2 className="line-clamp-2 text-lg leading-snug font-bold tracking-[-0.02em] text-strong">
+            {post.title}
+          </h2>
+          <p className="mt-1.5 line-clamp-2 text-[0.9375rem] leading-relaxed text-muted">
+            {post.subTitle}
+          </p>
+          <div className="mt-3">
+            <ArticleMetadata date={post.date} readingTime={post.readingTime} />
           </div>
-
-          <ArticleMetadata date={post.date} readingTime={post.readingTime} />
         </article>
-      </Link>
+
+        {post.image && (
+          <ArticleThumbnail
+            image={post.image.src}
+            title={post.title}
+            className="order-first aspect-video w-full sm:order-none sm:aspect-[4/3] sm:w-34"
+          />
+        )}
+      </TransitionLink>
     </li>
   );
 };

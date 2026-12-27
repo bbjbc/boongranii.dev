@@ -1,5 +1,3 @@
-import { CiStopwatch } from 'react-icons/ci';
-
 import { formatDate } from '@/utils/format-date';
 
 interface ArticleMetadataProps {
@@ -9,12 +7,10 @@ interface ArticleMetadataProps {
 
 const ArticleMetadata = ({ date, readingTime }: ArticleMetadataProps) => {
   return (
-    <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
-      <span>{formatDate(date)}</span>
-      <div className="flex items-center gap-0.5">
-        <CiStopwatch size={16} />
-        <time>{readingTime}분 소요</time>
-      </div>
+    <div className="flex items-center gap-1.5 text-xs text-subtle">
+      <time dateTime={date}>{formatDate(date)}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime}분</span>
     </div>
   );
 };
