@@ -8,6 +8,9 @@ import {
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   agentRules: false,
+  experimental: {
+    agentUpgrade: 'security',
+  },
 };
 
 const withMDX = createMDX({
